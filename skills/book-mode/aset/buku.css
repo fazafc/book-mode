@@ -15,3 +15,4 @@ nav li{margin:.35em 0}
 nav>ol>li>a{font-weight:bold}
 nav a{text-decoration:none}
 blockquote{margin:1.6em 0;padding:.2em 0 .2em 1em;border-left:3px solid #b84c27;font-size:1.1em;font-style:italic}
+.label{font-size:.85em;color:#777;margin:-.6em 0 1.6em}

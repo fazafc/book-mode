@@ -119,7 +119,9 @@ def rakit(f, draf):
         t = re.sub(r" ?\[(?:PENGALAMAN|CONTOH)\]", "", t)
         # baris isian yang berdiri sendiri jangan terbaca sebagai garis pemisah
         t = re.sub(r"(?m)^_{20,}$", lambda m: "\\_" * 30, t)
-        bab.append(re.sub(r"\A# ", f"# [Bab {i['no']}.]{{.nomor}} ", t.strip()))
+        t = re.sub(r"\A# ", f"# [Bab {i['no']}.]{{.nomor}} ", t.strip())
+        if i.get("label"): t = re.sub(r"\A(# .*)", lambda m: f"{m[1]}\n\n::: {{.label}}\n*{i['label']}*\n:::", t)
+        bab.append(t)
     nomor = {x: n for n, x in enumerate(pakai, 1)}
     isi = lambda x, k=("penulis", "judul", "tahun"): ", ".join(str(s.get(x, {}).get(y, "?")) for y in k if y != "penulis" or s.get(x, {}).get(y))
     luar = lambda k: [(f / x).read_text(encoding="utf-8").strip() for x in b.get(k, [])]

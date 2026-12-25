@@ -10,6 +10,8 @@ Urutannya tetap. Jangan digabung.
    - Di mana ia ingin berhenti membaca?
    - Bagian mana yang bisa dihapus tanpa kehilangan apa pun?
    - Apa yang tidak ia percaya?
+   - Nilai 1 sampai 10: mudah dibaca, potensi viral (emosi kuat, sudut baru, bisa dijelaskan dalam satu kalimat), dan layak dibagikan (kalimat, tabel, atau alat yang ingin ia kirim ke teman, dan ke siapa). Ini tebakan satu pembaca, bukan ramalan penjualan.
+   - Pertanyaan apa untuk penulis yang jawabannya paling menaikkan buku ini?
    Temuan tanpa kutipan dibuang. Temuan adalah masukan, bukan perintah. Tanpa agen, nilai sendiri dan katakan penilaiannya tidak buta.
 3. **Pembaca sungguhan.** Uji AI tidak menggantikannya. Sarankan 3 sampai 5 orang yang cocok dengan `pembaca`, minimal dua putaran, di dokumen yang bisa dikomentari. Yang dicari: di mana mereka berhenti, dan apa yang mereka coba lakukan setelah membaca.
 4. **Orang di dalam buku.** Untuk memoar, tiap orang nyata masuk `orang` di `buku.json`. Penulis menunjukkan bagian itu kepada orangnya sebelum bab final, untuk mengecek ingatan dan izin. Isi `dibaca` hanya setelah penulis mengabarkannya.
