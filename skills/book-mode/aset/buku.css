@@ -1,0 +1,17 @@
+body{line-height:1.5;margin:0 4%}
+h1{margin:2em 0 1em;page-break-before:always;break-before:page}
+h1 .nomor{display:block;font-size:.5em;font-weight:normal;letter-spacing:.08em;color:#b84c27;margin-bottom:.4em}
+h2{margin:1.6em 0 .5em;page-break-after:avoid;break-after:avoid}
+p{margin:0 0 .8em}
+table{border-collapse:collapse;width:100%;font-size:.85em;margin:1em 0}
+th,td{border-bottom:1px solid #999;padding:.4em;text-align:left;vertical-align:top}
+tr{page-break-inside:avoid;break-inside:avoid}
+a{overflow-wrap:anywhere;color:inherit}
+.catatan{font-size:.72em;line-height:1.35;color:#666;border-left:2px solid #d9b99a;padding-left:.7em;margin:-.2em 0 1.2em}
+.catatan p{margin:0 0 .2em}
+nav ol{list-style:none;padding-left:0}
+nav ol ol{padding-left:1.4em;font-size:.88em}
+nav li{margin:.35em 0}
+nav>ol>li>a{font-weight:bold}
+nav a{text-decoration:none}
+blockquote{margin:1.6em 0;padding:.2em 0 .2em 1em;border-left:3px solid #b84c27;font-size:1.1em;font-style:italic}

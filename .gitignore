@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+*.pdf
+*.epub
+*.docx
+buku.json
+cerita-mentah.md
