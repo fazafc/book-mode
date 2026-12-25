@@ -1,6 +1,6 @@
 ---
 name: book-mode
-description: Mode kerja untuk menulis buku bersama penulisnya, dari ide sampai naskah siap baca, untuk nonfiksi praktis dan novel. Menyimpan ingatan buku antarsesi, menggali cerita penulis lebih dulu, menjaga suara dan konsistensi antarbab, lalu merakit Word dan EPUB. Pakai saat pengguna minta menulis buku, novel, kerangka buku, outline, bab, daftar isi, tokoh, alur, linimasa cerita, melanjutkan naskah, menyunting bab, memeriksa konsistensi naskah, kartu Zettelkasten atau riset untuk buku, atau menyebut /book-mode. Bukan untuk deck, memo, atau laporan (pakai deck-mode), dan bukan untuk konten media sosial (pakai influencer-mode).
+description: Mode kerja untuk menulis buku bersama penulisnya, dari ide sampai naskah siap baca, untuk nonfiksi praktis dan novel. Menyimpan ingatan buku antarsesi, menggali cerita penulis lebih dulu, menjaga suara dan konsistensi antarbab, lalu merakit Word, EPUB, dan PDF. Pakai saat pengguna minta menulis buku, novel, kerangka buku, outline, bab, daftar isi, tokoh, alur, linimasa cerita, melanjutkan naskah, menyunting bab, memeriksa konsistensi naskah, kartu Zettelkasten atau riset untuk buku, atau menyebut /book-mode. Bukan untuk deck, memo, atau laporan (pakai deck-mode), dan bukan untuk konten media sosial (pakai influencer-mode).
 ---
 
 # Book mode
@@ -20,7 +20,7 @@ Buku ditulis dalam banyak sesi. Percakapan akan hilang, folder buku tidak. Semua
 | Menulis atau melanjutkan bab | `playbooks/bab.md`, lalu `references/praktis.md` atau `references/novel.md` |
 | Menyunting, uji pembaca, periksa seluruh naskah | `playbooks/sunting.md` |
 | Kalimat kaku, irama, bahasa Indonesia yang lebih enak | `references/gaya.md`, `scripts/gaya.py` |
-| Word, EPUB, penerbitan | `playbooks/rakit.md` |
+| Word, EPUB, PDF, penerbitan | `playbooks/rakit.md` |
 | Alasan di balik langkah, cara kerja penulis lain | `references/penulis.md` |
 | Isi `buku.json` | `references/ingatan.md` |
 
