@@ -11,6 +11,7 @@ SUARA = Path.home() / ".claude/skills/influencer-mode/scripts"
 JENIS = ("praktis", "novel")
 KLAIM = re.compile(r"\d+(?:[.,]\d+)*\s?(?:%|persen\b)|\b(?:penelitian|studi|riset|survei)\b", re.I)
 DIALOG = re.compile(r'"[^"\n]*"|“[^”\n]*”')
+ATRIBUT = re.compile(r"(!\[[^\]]*\]\([^)]*\))\{[^}]*\}")  # {width=88%} pada gambar bukan klaim
 MARKA = re.compile(r"\[KONFIRMASI[^\]]*\]")
 
 
@@ -45,6 +46,9 @@ def cek_bab(folder, b, info):
     for a in b.get("aturan", []):
         m = re.search(a["pola"], t, re.I)
         if m: e(f"aturan penulis: '{m.group(0)}'. {a['ganti']}")
+    rapat = lambda x: " ".join(x.split())
+    for k in b.get("kunci", []):
+        if k.get("bab") == no and rapat(k["teks"]) not in rapat(t): e(f"kalimat terkunci berubah atau hilang: \"{k['teks'][:60]}\"")
     nomor = {x["no"] for x in b["bab"]}
     for r in re.findall(r"\bBab (\d+)\b", t):
         if int(r) not in nomor: e(f"merujuk Bab {r} yang tidak ada")
@@ -54,7 +58,7 @@ def cek_bab(folder, b, info):
         for sid in sorted(set(re.findall(r"\[(S\d+)\]", t))):
             if not all(s.get(sid, {}).get(k) for k in ("judul", "lokasi", "tahun")): e(f"[{sid}] tidak lengkap di sumber.json")
         for q in paragraf(t):
-            m = KLAIM.search(MARKA.sub("", q))
+            m = KLAIM.search(MARKA.sub("", ATRIBUT.sub(r"\1", q)))
             if m and not re.search(r"\[(S\d+|PENGALAMAN|CONTOH)\]", q) and not MARKA.search(q):
                 e(f"klaim tanpa sumber: '{m.group(0)}' di \"{q[:60]}\"")
         if b.get("wajib_sumber") and not re.search(r"\[S\d+\]", t): w("belum ada satu pun rujukan ilmiah, padahal wajib_sumber aktif")
@@ -112,6 +116,10 @@ def cek_buku(folder, b):
     for o in b.get("orang", []):
         siap = [n for n in o.get("bab", []) if any(x["no"] == n and x.get("status") == "final" for x in b["bab"])]
         if siap and not o.get("dibaca"): e(f"Bab {siap[0]} final, tapi bagian tentang {o['siapa']} belum ditunjukkan ke orangnya (isi dibaca: tanggal, atau alasan kalau tidak bisa)")
+    for k in b.get("abaikan", []):
+        if not k.get("alasan") or not k.get("pola"): e("abaikan harus berisi pola dan alasan")
+    for k in b.get("kunci", []):
+        if k.get("bab") not in no or not k.get("teks"): e("kunci harus menunjuk bab yang ada dan berisi teks")
     out += cek_kartu(folder, b)
     lalu = None
     for k in b.get("linimasa", []):  # urut sesuai penceritaan
@@ -128,6 +136,13 @@ def cek_buku(folder, b):
     return out
 
 
+def saring(folder, h):
+    """Pisahkan WARN yang sudah dibaca dan diberi alasan. ERROR tidak pernah disaring."""
+    pola = [k["pola"] for k in muat(folder).get("abaikan", []) if k.get("alasan") and k.get("pola")]
+    diam = [x for x in h if x[0] == "WARN" and any(re.search(p, x[2], re.I) for p in pola)]
+    return [x for x in h if x not in diam], len(diam)
+
+
 def periksa(folder, no=None):
     b = muat(folder); out = cek_buku(folder, b)
     if any("jenis harus" in m for _, _, m in out): return out
@@ -140,6 +155,7 @@ def periksa(folder, no=None):
 if __name__ == "__main__":
     if len(sys.argv) not in (2, 3): sys.exit(__doc__)
     h = periksa(sys.argv[1], int(sys.argv[2]) if len(sys.argv) == 3 else None)
+    h, diam = saring(sys.argv[1], h)
     for l, n, m in h: print(f"{l:5} {'buku' if not n else f'Bab {n}'}: {m}")
     err = sum(l == "ERROR" for l, _, _ in h)
-    print(f"-- {'GAGAL' if err else 'LOLOS'}: {err} ERROR, {len(h) - err} WARN"); sys.exit(bool(err))
+    print(f"-- {'GAGAL' if err else 'LOLOS'}: {err} ERROR, {len(h) - err} WARN" + (f", {diam} WARN diabaikan dengan alasan" if diam else "")); sys.exit(bool(err))

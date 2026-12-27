@@ -51,7 +51,7 @@ def konteks(f, no):
     j = lambda x: json.dumps(x, ensure_ascii=False)
     print(f"# Konteks Bab {no}\n\nJudul: {b['judul']} ({b['jenis']})\nPembaca: {b['pembaca']}\nJanji: {b['janji']}\nInti: {b.get('inti', '')}\nBukan: {b.get('bukan', '')}\n\nBab ini: {j(ini)}\n\n## Kerangka")
     for i in b["bab"]: print(f"{i['no']}. {i['judul']}: {i.get('tugas', '')}")
-    for k in ("arahan", "istilah", "aturan", "tokoh"):
+    for k in ("mandat", "arahan", "kunci", "istilah", "aturan", "tokoh"):
         if b.get(k): print(f"\n## {k}"); [print("-", j(x)) for x in b[k]]
     milik = {i: x for i, x in baca(f).items() if no in x["bab"]}
     if milik: print("\n## Kartu bab ini"); [print(baris(i, x) + (f' Kata asli: "{x["kutipan"]}"' if x["kutipan"] else "")) for i, x in milik.items()]
@@ -103,6 +103,11 @@ def catat(t, isi, nomor, ext):
     return "\n\n".join(o)
 
 
+def pisah(t):
+    """[S1, S2] menjadi [S1] [S2]."""
+    return re.sub(r"\[S\d+(?:\s*[,;]\s*S\d+)+\]", lambda m: " ".join(f"[{x}]" for x in re.findall(r"S\d+", m[0])), t)
+
+
 def rakit(f, draf):
     b = muat(f); err = [x for x in periksa(f) if x[0] == "ERROR"]
     belum = [i["no"] for i in b["bab"] if i.get("status") != "final"]
@@ -113,7 +118,7 @@ def rakit(f, draf):
     for i in b["bab"]:
         if not berkas(f, i["no"]).exists(): continue
         t = berkas(f, i["no"]).read_text(encoding="utf-8")
-        t = re.sub(r"\[S\d+(?:\s*[,;]\s*S\d+)+\]", lambda m: " ".join(f"[{x}]" for x in re.findall(r"S\d+", m[0])), t)
+        t = pisah(t)
         for x in re.findall(r"\[(S\d+)\]", t):
             if x not in pakai: pakai.append(x)
         t = re.sub(r" ?\[(?:PENGALAMAN|CONTOH)\]", "", t)
@@ -122,18 +127,20 @@ def rakit(f, draf):
         t = re.sub(r"\A# ", f"# [Bab {i['no']}.]{{.nomor}} ", t.strip())
         if i.get("label"): t = re.sub(r"\A(# .*)", lambda m: f"{m[1]}\n\n::: {{.label}}\n*{i['label']}*\n:::", t)
         bab.append(t)
+    luar = lambda k: [pisah((f / x).read_text(encoding="utf-8").strip()) for x in b.get(k, [])]
+    for x in re.findall(r"\[(S\d+)\]", "\n".join(luar("belakang"))):
+        if x not in pakai: pakai.append(x)
     nomor = {x: n for n, x in enumerate(pakai, 1)}
     isi = lambda x, k=("penulis", "judul", "tahun"): ", ".join(str(s.get(x, {}).get(y, "?")) for y in k if y != "penulis" or s.get(x, {}).get(y))
-    luar = lambda k: [(f / x).read_text(encoding="utf-8").strip() for x in b.get(k, [])]
     daftar = ["# Sumber\n\n" + "\n".join(f"{n}. []{{#sumber-{n}}}" + isi(x, ("penulis", "judul", "tahun", "lokasi")) for x, n in nomor.items())] if pakai else []
     nama = f.name + ("-draf" if draf else "")
     for ext in ("docx", "epub"):
         md = out / f"{nama}.{ext}.md"
-        md.write_text("\n\n".join(luar("depan") + [catat(t, isi, nomor, ext) for t in bab] + luar("belakang") + daftar) + "\n", encoding="utf-8")
+        md.write_text("\n\n".join(luar("depan") + [catat(t, isi, nomor, ext) for t in bab + luar("belakang")] + daftar) + "\n", encoding="utf-8")
         opsi = ["--css", str(Path(__file__).resolve().parent.parent / "aset" / "buku.css"), "--split-level=1"] if ext == "epub" else []
         if ext == "epub" and b.get("sampul"): opsi += ["--epub-cover-image", str(f / b["sampul"])]
         if b.get("subjudul"): opsi += ["-M", f"subtitle={b['subjudul']}"]
-        subprocess.run(["pandoc", str(md), "-f", "markdown-yaml_metadata_block+autolink_bare_uris", "--toc", "--toc-depth=2", "-M", f"title={b['judul']}", "-M", f"author={b.get('penulis', '')}", "-M", "lang=id", "-M", "toc-title=Daftar Isi",
+        subprocess.run(["pandoc", str(md), "-f", "markdown-yaml_metadata_block+autolink_bare_uris", "--toc", "--toc-depth=2", "-M", f"title={b['judul']}", "-M", f"author={b.get('penulis', '')}", "-M", "lang=id", "-M", "toc-title=Daftar Isi", f"--resource-path={f}",
                         *opsi, "-o", str(out / f"{nama}.{ext}")], check=True)
         if ext == "docx": halaman_baru(out / f"{nama}.docx"); md.unlink()
         else: md.replace(out / f"{nama}.md")

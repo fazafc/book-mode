@@ -12,6 +12,9 @@ Buku ditulis dalam banyak sesi. Percakapan akan hilang, folder buku tidak. Semua
 1. Cari `buku.json` di folder kerja. Kalau belum ada, buka `playbooks/mulai.md`.
 2. `python3 scripts/buku.py status <folder>`.
 3. Sebelum menulis atau mengubah bab N: `python3 scripts/buku.py konteks <folder> N`. Jangan membaca seluruh naskah kecuali tugasnya memang seluruh buku.
+4. Baca `references/otonomi.md` sekali per sesi.
+
+**Setiap revisi:** `scripts/draf.py mulai <folder>`, ubah naskah dan ringkasannya, `scripts/draf.py selesai <folder>` (tambah `--bahasa` kalau isinya tidak boleh berubah), lihat halamannya, kirim.
 
 | Permintaan | Buka |
 |---|---|
@@ -22,6 +25,8 @@ Buku ditulis dalam banyak sesi. Percakapan akan hilang, folder buku tidak. Semua
 | Kalimat kaku, irama, bahasa Indonesia yang lebih enak | `references/gaya.md`, `scripts/gaya.py` |
 | Word, EPUB, PDF, penerbitan | `playbooks/rakit.md` |
 | Alasan di balik langkah, cara kerja penulis lain | `references/penulis.md` |
+| Kapan bertanya, kapan langsung, langkah berikutnya | `references/otonomi.md` |
+| Belajar dari acuan, koreksi, memperbaiki skill ini | `references/perbaikan.md` |
 | Isi `buku.json` | `references/ingatan.md` |
 
 ## Prinsip
@@ -35,9 +40,11 @@ Buku ditulis dalam banyak sesi. Percakapan akan hilang, folder buku tidak. Semua
 
 ## Persetujuan
 
+Bawaannya kepercayaan tinggi: kerjakan yang bisa dikembalikan, laporkan setelahnya, kumpulkan pertanyaan dalam satu pesan. Tabel lengkapnya di `references/otonomi.md`.
+
 Dua titik yang hanya boleh dibuka pengguna: `disetujui.kerangka` dan `disetujui.bab_contoh`. Isi `true` hanya setelah pengguna menyetujuinya dengan jelas di obrolan. Jangan mengubahnya supaya pemeriksa lolos.
 
-Naskah yang ditulis atau disunting sendiri oleh pengguna tidak ditimpa. Tunjukkan perubahannya dulu.
+Kalimat yang ditulis sendiri atau dikunci pengguna masuk `kunci` di `buku.json`; `cek.py` memberi ERROR kalau berubah. Usulan perubahannya ditunjukkan dulu. Mengirim, menerbitkan, dan push selalu menunggu izin.
 
 ## Pemeriksaan
 
@@ -45,9 +52,13 @@ Naskah yang ditulis atau disunting sendiri oleh pengguna tidak ditimpa. Tunjukka
 
 Kalau pemeriksa keliru, katakan, perbaiki skripnya, lalu jalankan `evals/selftest.py`.
 
+## Setiap permintaan
+
+Sebelum menutup: kerjakan langkah lanjutan yang sudah pasti, lalu cari satu peluang perbaikan (`references/perbaikan.md`). Kerjakan kalau kecil dan bisa dikembalikan; kalau tidak, usulkan satu saja.
+
 ## Balasan
 
-Dahulukan naskah atau berkasnya. Lalu: keputusan yang dibutuhkan, `[KONFIRMASI]` yang terbuka, WARN yang dipertahankan. Jangan menjanjikan terbit atau laris.
+Dahulukan naskah atau berkasnya. Lalu: keputusan yang dibutuhkan, `[KONFIRMASI]` yang terbuka, WARN yang dipertahankan, dan yang belum diperiksa. Jangan menjanjikan terbit atau laris.
 
 ## Kredit
 

@@ -38,6 +38,14 @@ Ukur naskah: `python3 scripts/gaya.py <folder>`. Angkanya petunjuk, bukan target
 
 Dua "yang" dalam satu kalimat adalah tanda untuk membaca ulang. Sering kali kalimatnya perlu dibelah dua. Sesudah itu, baca keras-keras. Kalau tersandung, tulis lagi seperti sedang bercerita ke satu orang.
 
+## Alur
+
+- Tiap kalimat menyambung ke kalimat sebelumnya, tiap paragraf mengantar ke paragraf berikutnya. Uji: hapus satu kalimat. Kalau tidak ada yang terasa putus, kalimat itu memang tidak tersambung.
+- Leluconnya ditampilkan, bukan dijelaskan. Kalimat setelah lelucon yang menerangkan maksudnya dibuang.
+- Kalimat pendek beruntun yang memotong satu pikiran disambung. Sisakan yang memang pukulan.
+- Dari penulis acuan ambil bahasanya. Cerita, urutan kejadian, dan sikapnya tetap milik penulis.
+- Jangan menambah penghubung yang membawa fakta baru, seperti "sebelum itu" atau "gara-gara itu", kalau urutan atau sebabnya tidak ada di `cerita-mentah.md`.
+
 ## Rujukan di dalam cerita
 
-Buka dengan asalnya, lalu hasilnya, dalam bahasa cerita: "Berdasarkan 23 studi yang dirangkum tim Stutz, ...". Ganti-ganti pembukanya. Judul lengkapnya cukup di catatan kecil, yang dibuat otomatis oleh `rakit`.
+Buka dengan asalnya, lalu hasilnya, dalam bahasa cerita: "Umumnya tidak, menurut 23 studi yang dirangkum tim Stutz." Ganti-ganti bentuknya. Mengganti satu rumus dengan rumus lain ("Tim X menggabungkan N studi, dan ...") sama kakunya; `gaya.py` menghitung rumus yang berulang. Judul lengkapnya cukup di catatan kecil, yang dibuat otomatis oleh `rakit`.

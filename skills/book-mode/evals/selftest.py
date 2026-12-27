@@ -40,6 +40,12 @@ K = [("kartu bersih", "praktis", {"setelah": kartu(KC % ("aku lupa mencatat", ""
  ("inti kosong", "praktis", {"ubah": S(inti="")}, "'inti' kosong"),
  ("orang belum membaca", "praktis", {"final": True, "ubah": S(orang=[{"siapa": "atasan", "bab": [2]}])}, "atasan"),
  ("orang sudah membaca", "praktis", {"final": True, "ubah": S(orang=[{"siapa": "atasan", "bab": [2], "dibaca": "2026-12-24"}])}, None),
+ ("kunci utuh", "praktis", {"ubah": S(kunci=[{"bab": 2, "teks": "Sekarang pisahkan rekening."}])}, None),
+ ("kunci berubah", "praktis", {"ubah": S(kunci=[{"bab": 2, "teks": "Sekarang gabungkan rekening."}])}, "terkunci"),
+ ("kunci salah bab", "praktis", {"ubah": S(kunci=[{"bab": 9, "teks": "x"}])}, "kunci harus"),
+ ("abaikan tanpa alasan", "praktis", {"ubah": S(abaikan=[{"pola": "x"}])}, "pola dan alasan"),
+ ("ukuran gambar bukan klaim", "praktis", {"b2": P2 + "\n![Grafik](a.png){width=88%}\n"}, None),
+ ("klaim di keterangan gambar", "praktis", {"b2": P2 + "\n![Turun 88%](a.png){width=50%}\n"}, "klaim tanpa sumber"),
  ("praktis bersih", "praktis", {}, None), ("praktis final bersih", "praktis", {"final": True}, None), ("novel bersih", "novel", {}, None),
  ("klaim tanpa sumber", "praktis", {"b2": P2 + "\nAda 70% orang gagal.\n"}, "klaim tanpa sumber"),
  ("sumber tidak terdaftar", "praktis", {"b2": P2 + "\nAda 70% gagal [S9].\n"}, "[S9]"),
@@ -93,4 +99,27 @@ q = (f / "hasil/buku-draf.md").read_text(); lapor("rujukan ganda dirakit", "[[1]
 sys.path.insert(0, str(R / "scripts")); from gaya import ukur
 u = ukur("# Judul\n\nOrang yang datang adalah orang yang menang. Siapa?\n\nAku lari pagi ini.\n\n| yang | yang |\n")
 lapor("gaya mengabaikan judul dan tabel", len(u["ganda"]) == 1 and u["yang"] > 0 and u["median"] == 5.5, u)
+from cek import saring
+with contextlib.redirect_stdout(io.StringIO()): f = buat("praktis", ubah=S(inti="", abaikan=[{"pola": ".", "alasan": "uji"}]), b2=P2 + "\nAda 70% gagal.\n"); h, d = saring(f, periksa(f))
+lapor("abaikan tidak menyentuh ERROR", d == 1 and [x[0] for x in h] == ["ERROR"], h)
+def jalan(*a): return subprocess.run([sys.executable, R / "scripts/draf.py", *map(str, a)], capture_output=True, text=True)
+with contextlib.redirect_stdout(io.StringIO()): f = buat("praktis")
+lapor("draf butuh cadangan", jalan("selesai", f, "--tanpa-pdf").returncode != 0)
+jalan("mulai", f); (f / "bab/01.md").write_text(P1.replace("40%", "45%"))
+lapor("cadangan tidak ditimpa", "tidak ditimpa" in jalan("mulai", f).stdout and "40%" in (f / "cadangan/sebelum-draf-1/bab/01.md").read_text())
+r = jalan("selesai", f, "--bahasa", "--tanpa-pdf"); lapor("suntingan bahasa mengubah angka", r.returncode != 0 and "45" in r.stdout, r.stdout)
+(f / "bab/01.md").write_text(P1.replace(" [S1]", " [CONTOH]")); r = jalan("selesai", f, "--bahasa", "--tanpa-pdf"); lapor("suntingan bahasa membuang rujukan", r.returncode != 0 and "S1" in r.stdout, r.stdout)
+(f / "bab/01.md").write_text(P1.replace("Catat uang", "Tulis uang")); r = jalan("selesai", f, "--bahasa", "--tanpa-pdf"); lapor("ringkasan tertinggal", r.returncode != 0 and "ringkasannya belum" in r.stderr, r.stderr)
+(f / "ringkasan/01.md").write_text("isi " * 25); r = jalan("selesai", f, "--bahasa", "--tanpa-pdf"); D1 = f / "hasil/Uji - Draf 1.docx"
+lapor("draf bernomor jadi", r.returncode == 0 and D1.exists() and (f / "riwayat.jsonl").exists(), r.stdout + r.stderr)
+jalan("mulai", f); s1 = D1.read_bytes() if D1.exists() else b""; r = jalan("selesai", f, "--tanpa-pdf"); lapor("draf lama tidak ditimpa", (f / "hasil/Uji - Draf 2.docx").exists() and D1.read_bytes() == s1, r.stdout + r.stderr)
+W = P2 + "\nKalau pusing, periksa ke dokter.\n"
+with contextlib.redirect_stdout(io.StringIO()): f = buat("praktis", b2=W)
+jalan("mulai", f); (f / "bab/02.md").write_text(P2); (f / "ringkasan/02.md").write_text("isi " * 25)
+r = jalan("selesai", f, "--bahasa", "--tanpa-pdf"); lapor("peringatan medis hilang", r.returncode != 0 and "periksa ke dokter" in r.stdout, r.stdout)
+lapor("dibaca tanpa alasan ditolak", jalan("selesai", f, "--bahasa", "--dibaca", "--tanpa-pdf").returncode != 0)
+r = jalan("selesai", f, "--bahasa", "--dibaca", "pindah ke halaman peringatan", "--tanpa-pdf"); lapor("alasan disimpan", r.returncode == 0 and "pindah ke halaman" in (f / "riwayat.jsonl").read_text(), r.stderr)
+r = subprocess.run([sys.executable, R / "scripts/gaya.py", f], capture_output=True, text=True); lapor("gaya.py menghitung seluruh buku", "pembuka 0" not in r.stdout and "'Menurut ...': 1" in r.stdout, r.stdout)
+from gaya import rumus
+lapor("rumus rujukan terhitung", rumus("Berdasarkan A.\n\nFeng dan rekannya menggabungkan 9 uji, dan hasilnya naik.")[0]["X dan rekannya + kerja, dan ..."] == 1)
 print(f"-- {gagal} gagal"); sys.exit(bool(gagal))

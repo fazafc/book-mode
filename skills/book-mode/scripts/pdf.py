@@ -16,6 +16,7 @@ html{font-size:10.5pt}body{margin:0;font-family:Georgia,'Times New Roman',serif;
 h1{margin-top:0;font-size:20pt;line-height:1.2}h2{font-size:13pt}
 p{orphans:2;widows:2}.catatan,blockquote{break-inside:avoid}thead{display:table-header-group}
 nav{break-before:page}nav h1{break-before:auto}nav ol ol{display:none}nav li{margin:.7em 0}
+figure{margin:1.2em 0;break-inside:avoid}figure img{display:block;max-width:100%;height:auto}
 col{width:auto!important}h2+p:has(+table){break-after:avoid}
 """
 
