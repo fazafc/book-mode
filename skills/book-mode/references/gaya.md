@@ -46,6 +46,10 @@ Dua "yang" dalam satu kalimat adalah tanda untuk membaca ulang. Sering kali kali
 - Dari penulis acuan ambil bahasanya. Cerita, urutan kejadian, dan sikapnya tetap milik penulis.
 - Jangan menambah penghubung yang membawa fakta baru, seperti "sebelum itu" atau "gara-gara itu", kalau urutan atau sebabnya tidak ada di `cerita-mentah.md`.
 
+## Istilah penulis
+
+Kata yang memang dipakai penulis dipertahankan, termasuk istilah asing dan istilah kantornya. Pembaca umum dibantu lewat `glosarium`, bukan dengan mengganti katanya atau menjelaskan di tengah kalimat.
+
 ## Rujukan di dalam cerita
 
 Buka dengan asalnya, lalu hasilnya, dalam bahasa cerita: "Umumnya tidak, menurut 23 studi yang dirangkum tim Stutz." Ganti-ganti bentuknya. Mengganti satu rumus dengan rumus lain ("Tim X menggabungkan N studi, dan ...") sama kakunya; `gaya.py` menghitung rumus yang berulang. Judul lengkapnya cukup di catatan kecil, yang dibuat otomatis oleh `rakit`.

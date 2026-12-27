@@ -51,7 +51,7 @@ def konteks(f, no):
     j = lambda x: json.dumps(x, ensure_ascii=False)
     print(f"# Konteks Bab {no}\n\nJudul: {b['judul']} ({b['jenis']})\nPembaca: {b['pembaca']}\nJanji: {b['janji']}\nInti: {b.get('inti', '')}\nBukan: {b.get('bukan', '')}\n\nBab ini: {j(ini)}\n\n## Kerangka")
     for i in b["bab"]: print(f"{i['no']}. {i['judul']}: {i.get('tugas', '')}")
-    for k in ("mandat", "arahan", "kunci", "istilah", "aturan", "tokoh"):
+    for k in ("mandat", "arahan", "kunci", "glosarium", "istilah", "aturan", "tokoh"):
         if b.get(k): print(f"\n## {k}"); [print("-", j(x)) for x in b[k]]
     milik = {i: x for i, x in baca(f).items() if no in x["bab"]}
     if milik: print("\n## Kartu bab ini"); [print(baris(i, x) + (f' Kata asli: "{x["kutipan"]}"' if x["kutipan"] else "")) for i, x in milik.items()]
@@ -85,9 +85,15 @@ def halaman_baru(p):
     d = docx.Document(p); d.styles["Heading 1"].paragraph_format.page_break_before = True; d.save(p)
 
 
-def catat(t, isi, nomor, ext):
+def cari_istilah(k, t):
+    """Kemunculan pertama istilah. Yang seluruhnya kapital (SK, IF) harus persis; selain itu huruf besar kecil disamakan."""
+    return re.search(r"(?<!\w)" + re.escape(k) + r"(?!\w)", t, 0 if k.isupper() else re.I)
+
+
+def catat(t, isi, nomor, ext, istilah=None):
     """Pasang nomor sumber yang bisa diklik, plus catatan kecil di dekat paragraf (EPUB) atau di kaki halaman (Word).
-    Tiap sumber dicatat sekali per bab. Tabel cukup nomornya."""
+    Tiap sumber dicatat sekali per bab. Tabel cukup nomornya.
+    istilah: {kata: arti}, dicatat sekali di kemunculan pertama lalu dikeluarkan dari daftar."""
     sudah = set(); tautan = lambda x: f"[[{nomor[x]}]](#sumber-{nomor[x]})"; o = []
     for blok in t.split("\n\n"):
         if blok.lstrip().startswith("|"):
@@ -98,8 +104,16 @@ def catat(t, isi, nomor, ext):
             if ext == "docx" and x in sisa:
                 sisa.discard(x); return f"{tautan(x)}^[Sumber {nomor[x]}: {isi(x)}]"
             return tautan(x)
+        arti = []
+        if istilah and not re.match(r"\s*(?:#|>|!\[|:::)", blok):
+            for k in list(istilah):
+                m = cari_istilah(k, blok)
+                if not m: continue
+                a = istilah.pop(k); arti.append((m.start(), f"*{m[0]}*: {a}."))
+                if ext == "docx": blok = blok[:m.end()] + f"^[*{m[0]}*: {a}.]" + blok[m.end():]
         o.append(re.sub(r"\[(S\d+)\]", ganti, blok))
-        if ext == "epub" and baru: o.append("::: {.catatan}\n" + "\n\n".join(f"[{nomor[x]}] {isi(x)}" for x in baru) + "\n:::")
+        kecil = [x for _, x in sorted(arti)] + [f"[{nomor[x]}] {isi(x)}" for x in baru]
+        if ext == "epub" and kecil: o.append("::: {.catatan}\n" + "\n\n".join(kecil) + "\n:::")
     return "\n\n".join(o)
 
 
@@ -135,8 +149,8 @@ def rakit(f, draf):
     daftar = ["# Sumber\n\n" + "\n".join(f"{n}. []{{#sumber-{n}}}" + isi(x, ("penulis", "judul", "tahun", "lokasi")) for x, n in nomor.items())] if pakai else []
     nama = f.name + ("-draf" if draf else "")
     for ext in ("docx", "epub"):
-        md = out / f"{nama}.{ext}.md"
-        md.write_text("\n\n".join(luar("depan") + [catat(t, isi, nomor, ext) for t in bab + luar("belakang")] + daftar) + "\n", encoding="utf-8")
+        md = out / f"{nama}.{ext}.md"; istilah = {x["istilah"]: x["arti"].rstrip(".") for x in b.get("glosarium", [])}
+        md.write_text("\n\n".join(luar("depan") + [catat(t, isi, nomor, ext, istilah) for t in bab] + [catat(t, isi, nomor, ext) for t in luar("belakang")] + daftar) + "\n", encoding="utf-8")
         opsi = ["--css", str(Path(__file__).resolve().parent.parent / "aset" / "buku.css"), "--split-level=1"] if ext == "epub" else []
         if ext == "epub" and b.get("sampul"): opsi += ["--epub-cover-image", str(f / b["sampul"])]
         if b.get("subjudul"): opsi += ["-M", f"subtitle={b['subjudul']}"]

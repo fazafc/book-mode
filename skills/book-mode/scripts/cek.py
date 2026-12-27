@@ -118,6 +118,10 @@ def cek_buku(folder, b):
         if siap and not o.get("dibaca"): e(f"Bab {siap[0]} final, tapi bagian tentang {o['siapa']} belum ditunjukkan ke orangnya (isi dibaca: tanggal, atau alasan kalau tidak bisa)")
     for k in b.get("abaikan", []):
         if not k.get("alasan") or not k.get("pola"): e("abaikan harus berisi pola dan alasan")
+    semua = "\n".join(berkas(folder, n).read_text(encoding="utf-8") for n in tertulis)
+    for k in b.get("glosarium", []):
+        if not k.get("istilah") or not k.get("arti"): e("glosarium harus berisi istilah dan arti")
+        elif tertulis and not ada(k["istilah"], semua): w(f"glosarium: '{k['istilah']}' tidak ada di naskah")
     for k in b.get("kunci", []):
         if k.get("bab") not in no or not k.get("teks"): e("kunci harus menunjuk bab yang ada dan berisi teks")
     out += cek_kartu(folder, b)

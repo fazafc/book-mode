@@ -113,6 +113,12 @@ r = jalan("selesai", f, "--bahasa", "--tanpa-pdf"); lapor("suntingan bahasa meng
 (f / "ringkasan/01.md").write_text("isi " * 25); r = jalan("selesai", f, "--bahasa", "--tanpa-pdf"); D1 = f / "hasil/Uji - Draf 1.docx"
 lapor("draf bernomor jadi", r.returncode == 0 and D1.exists() and (f / "riwayat.jsonl").exists(), r.stdout + r.stderr)
 jalan("mulai", f); s1 = D1.read_bytes() if D1.exists() else b""; r = jalan("selesai", f, "--tanpa-pdf"); lapor("draf lama tidak ditimpa", (f / "hasil/Uji - Draf 2.docx").exists() and D1.read_bytes() == s1, r.stdout + r.stderr)
+with contextlib.redirect_stdout(io.StringIO()): f = buat("praktis", ubah=S(glosarium=[{"istilah": "rekening", "arti": "tempat uang di bank"}, {"istilah": "SK", "arti": "surat keputusan"}]), b2=P2 + "\nAda se-SK. Tidak ada sk lain, rekening lagi.\n")
+subprocess.run([sys.executable, R / "scripts/buku.py", "rakit", f, "--draf"], capture_output=True, text=True); q = (f / "hasil/buku-draf.md").read_text()
+import zipfile
+z = zipfile.ZipFile(f / "hasil/buku-draf.docx").read("word/footnotes.xml").decode()
+lapor("istilah dicatat sekali", q.count("tempat uang di bank") == 1 and q.count("surat keputusan") == 1 and z.count("tempat uang di bank") == 1, q)
+lapor("istilah tak terpakai", any("tidak ada di naskah" in m for _, _, m in periksa(buat("praktis", ubah=S(glosarium=[{"istilah": "xyz", "arti": "a"}])))))
 W = P2 + "\nKalau pusing, periksa ke dokter.\n"
 with contextlib.redirect_stdout(io.StringIO()): f = buat("praktis", b2=W)
 jalan("mulai", f); (f / "bab/02.md").write_text(P2); (f / "ringkasan/02.md").write_text("isi " * 25)

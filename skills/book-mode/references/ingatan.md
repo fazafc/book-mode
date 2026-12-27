@@ -23,6 +23,7 @@
   "bab": [{"no": 1, "judul": "", "tugas": "", "status": "rencana", "latihan": true}],
   "istilah": [{"baku": "dana darurat", "hindari": ["uang jaga-jaga"]}],
   "aturan": [{"pola": "\\banda\\b", "ganti": "Pakai kamu."}],
+  "glosarium": [{"istilah": "pace", "arti": "waktu untuk menempuh satu kilometer"}],
   "kunci": [{"bab": 1, "teks": "kalimat persis yang tidak boleh berubah"}],
   "abaikan": [{"pola": "sapaan", "alasan": "sudah dibaca, memang disengaja"}],
   "mandat": [{"kata": "ucapan penulis", "tanggal": "2026-01-31", "cakupan": "bahasa semua bab"}],
@@ -35,4 +36,4 @@
 }
 ```
 
-`sampul`, `depan`, dan `belakang`: berkas di folder buku yang ikut dirakit; boleh dikosongkan. `label` di tiap bab (opsional): keterangan kecil di bawah judul, misalnya nama bagian. `status`: `rencana`, `draf`, `final`. `arahan`: permintaan penulis yang tidak bisa diperiksa dengan pola, ikut tampil di `konteks`. `wajib_sumber: true`: tiap bab praktis harus punya rujukan `[S1]`. `kunci`: ERROR kalau hilang. `abaikan`: menyembunyikan WARN yang cocok, wajib beralasan, jumlahnya tetap dilaporkan; ERROR tidak bisa diabaikan. `mandat`: persetujuan yang benar-benar diucapkan penulis di obrolan. `inti`: seluruh buku dalam satu paragraf. `orang`: orang nyata yang bisa dikenali; `dibaca` berisi tanggal ia melihat bagiannya, atau alasan kalau tidak bisa. `pov`, `tokoh`, dan `linimasa` hanya untuk novel. `sumber.json`: `{"S1": {"penulis": "", "judul": "", "tahun": 2025, "lokasi": "URL atau halaman"}}`.
+`sampul`, `depan`, dan `belakang`: berkas di folder buku yang ikut dirakit; boleh dikosongkan. `label` di tiap bab (opsional): keterangan kecil di bawah judul, misalnya nama bagian. `status`: `rencana`, `draf`, `final`. `arahan`: permintaan penulis yang tidak bisa diperiksa dengan pola, ikut tampil di `konteks`. `wajib_sumber: true`: tiap bab praktis harus punya rujukan `[S1]`. `glosarium`: arti istilah, muncul sebagai catatan kecil di kemunculan pertama saat dirakit; naskahnya tidak disisipi penjelasan. `kunci`: ERROR kalau hilang. `abaikan`: menyembunyikan WARN yang cocok, wajib beralasan, jumlahnya tetap dilaporkan; ERROR tidak bisa diabaikan. `mandat`: persetujuan yang benar-benar diucapkan penulis di obrolan. `inti`: seluruh buku dalam satu paragraf. `orang`: orang nyata yang bisa dikenali; `dibaca` berisi tanggal ia melihat bagiannya, atau alasan kalau tidak bisa. `pov`, `tokoh`, dan `linimasa` hanya untuk novel. `sumber.json`: `{"S1": {"penulis": "", "judul": "", "tahun": 2025, "lokasi": "URL atau halaman"}}`.
