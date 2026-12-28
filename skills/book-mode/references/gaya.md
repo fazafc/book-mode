@@ -56,6 +56,10 @@ Pembaca melihat judul sebelum isinya. Judul yang baru lucu setelah paragrafnya d
 4. **Jangan mengulang kalimat pertama** bagian itu, dan jangan membocorkan kejutannya.
 5. **Yang sudah jelas dibiarkan.** Sesudah mengganti judul, cari judul lamanya di lampiran, ringkasan, dan bahan lain.
 
+## Konsep dijelaskan sebelum dipakai
+
+Kerangka yang mengatur buku (tahap, model, singkatan) dijelaskan di tempat pertama muncul, baru dipakai untuk membagi bab. Lampiran hanya untuk rincian. Urutannya: nama, artinya dalam bahasa sehari-hari, lalu letaknya di buku. Cek juga label di bawah judul bab, karena pembaca melihatnya sebelum penjelasannya.
+
 ## Kalimat pendek harus tetap menyebut isinya
 
 Kalimat pendek yang hanya menunjuk ("ini", "itu", "begitu", "isinya") membuat pembaca menebak. Sebut bendanya, walau kalimatnya jadi lebih panjang. Contoh koreksi penulis:
