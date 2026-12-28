@@ -126,6 +126,8 @@ r = jalan("selesai", f, "--bahasa", "--tanpa-pdf"); lapor("peringatan medis hila
 lapor("dibaca tanpa alasan ditolak", jalan("selesai", f, "--bahasa", "--dibaca", "--tanpa-pdf").returncode != 0)
 r = jalan("selesai", f, "--bahasa", "--dibaca", "pindah ke halaman peringatan", "--tanpa-pdf"); lapor("alasan disimpan", r.returncode == 0 and "pindah ke halaman" in (f / "riwayat.jsonl").read_text(), r.stderr)
 r = subprocess.run([sys.executable, R / "scripts/gaya.py", f], capture_output=True, text=True); lapor("gaya.py menghitung seluruh buku", "pembuka 0" not in r.stdout and "'Menurut ...': 1" in r.stdout, r.stdout)
-from gaya import rumus
+from gaya import rumus, singkat
+s = singkat("# Judul\n\nBiasanya nota dinas isinya urusan pekerjaan kantor. Yang ini isinya badanku.\n\nYang ini isinya laporan tentang hasil general check up badanku.\n\nHasilnya campur. Aku kaget. Lututku berdarah.\n\n| Ini | tabel |")
+lapor("gaya menemukan kalimat pendek yang menunjuk tanpa benda", s["kabur"] == ["Yang ini isinya badanku."] and len(s["rentet"]) == 1 and s["pendek"] == 4, s)
 lapor("rumus rujukan terhitung", rumus("Berdasarkan A.\n\nFeng dan rekannya menggabungkan 9 uji, dan hasilnya naik.")[0]["X dan rekannya + kerja, dan ..."] == 1)
 print(f"-- {gagal} gagal"); sys.exit(bool(gagal))
