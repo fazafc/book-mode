@@ -28,6 +28,7 @@ Buku ditulis dalam banyak sesi. Percakapan akan hilang, folder buku tidak. Semua
 | Kapan bertanya, kapan langsung, langkah berikutnya | `references/otonomi.md` |
 | Belajar dari acuan, koreksi, memperbaiki skill ini | `references/perbaikan.md` |
 | Isi `buku.json` | `references/ingatan.md` |
+| Orkestrasi antarsesi/agen dan siklus mandiri | `references/orkestrasi.md` (opsional, bukan scheduler otomatis) |
 
 ## Prinsip
 
