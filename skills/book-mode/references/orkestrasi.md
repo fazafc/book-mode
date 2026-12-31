@@ -71,3 +71,17 @@ Status: `accepted`, `rolled_back`, `blocked`, `stale`, `no_change`. Hanya `accep
 ## Asal pola dan batas
 
 Adaptasi konseptual dari [Noodle](https://github.com/poteto/noodle), Lauren Tan (@poteto), MIT, terutama pemisahan state/order, tahap execute–quality–reflect, isolasi kerja dan pemilihan tahap semantik pada v0.1.5. Tidak menyalin kode/installer, flag pengabaian izin, akses model tambahan, atau auto-merge. Alur pembaca dan persetujuan book-mode tetap sumber kebenaran; pemasangan runtime atau otomatisasi baru dilakukan terpisah setelah pemeriksaan dan izin.
+
+
+## Kontrak eksperimen editorial (harness v2)
+
+Untuk perbaikan yang diklaim lebih baik, kunci versi awal, satu masalah pembaca, cuplikan dan rubrik pembanding, ambang perubahan bermakna, waktu/biaya, dan cek wajib sebelum membuat kandidat. Fakta, sumber, suara dan kunci penulis adalah batas keras, bukan variabel yang dikorbankan demi skor.
+
+- Gunakan contoh nyata masalah, perbaiki satu variabel, lalu bandingkan versi dengan rubrik dan pertanyaan yang setara. Jika memungkinkan acak label A/B; pisahkan penilaian sendiri, peninjau independen, ahli dan pembaca nyata. Jangan mengubah rubrik setelah melihat hasil.
+- Jika pemeriksa bermasalah, buat kasus regresi yang menangkap gejala persis, perbaiki minimal, kemudian uji ulang lewat hasil naskah dan pemeriksaan terkait. Jika istilah atau keputusan sulit dibalik belum jelas, sepakati definisi bersama penulis dan simpan di catatan yang sudah ada. Bukan alasan membongkar bab lain.
+- Receipt privat: versi awal/kandidat, versi rubrik, kondisi pembanding, hasil sebelum/sesudah, waktu, cek wajib, keputusan dan batas. Pertahankan hanya kandidat yang memenuhi ambang tanpa merusak fakta, suara, persetujuan dan kunci. Jika belum ada bukti setara, tahan klaim perbaikan. Jika tidak ada bukti baru, no-op, bukan menambah versi tanpa tujuan.
+
+Uji meja: rubrik berubah → tidak sebanding; skor AI naik tetapi fakta berubah → reject; versi sama dan tanpa informasi baru → no-change; pembaca belum memberi masukan → kualitas pembaca belum terverifikasi; kandidat lebih jelas menurut rubrik tetap dan semua kunci/fakta lolos → kandidat privat, bukan bukti laris atau izin terbit.
+
+
+Conceptual sources: [Karpathy – autoresearch](https://github.com/karpathy/autoresearch/blob/master/program.md), [Pocock – TDD](https://github.com/mattpocock/skills/blob/main/skills/engineering/tdd/SKILL.md), [diagnosing-bugs](https://github.com/mattpocock/skills/blob/main/skills/engineering/diagnosing-bugs/SKILL.md), and [skill catalog](https://github.com/mattpocock/skills). No upstream executable or runtime installation. Desk examples are hypothetical, not executed tests.
